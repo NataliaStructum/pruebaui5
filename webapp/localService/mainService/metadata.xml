@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="activosfijos_srv" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Users" EntityType="activosfijos_srv.Users"/>
+                <FunctionImport Name="testSoap" ReturnType="Edm.String" m:HttpMethod="GET"/>
+                <FunctionImport Name="testSoap2" ReturnType="activosfijos_srv.return_activosfijos_srv_testSoap2" m:HttpMethod="GET"/>
+            </EntityContainer>
+            <EntityType Name="Users">
+                <Key>
+                    <PropertyRef Name="id"/>
+                </Key>
+                <Property Name="id" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="Nombre" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <ComplexType Name="return_activosfijos_srv_testSoap2">
+                <Property Name="fechaRealRadicacion" Type="Edm.String"/>
+                <Property Name="condComercial1" Type="Edm.String"/>
+                <Property Name="condComercial2" Type="Edm.String"/>
+                <Property Name="AplicaDPP" Type="Edm.String"/>
+            </ComplexType>
+            <Annotations Target="activosfijos_srv.Users/id" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

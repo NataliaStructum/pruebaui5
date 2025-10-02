@@ -1,0 +1,8 @@
+<mvc:View controllerName="pruebafront.controller.Inicio"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <Text id="_IDGenText"  text="Hola"/>
+        <Text id="_IDGenText1"  text="Hola2"/>
+    </Page>
+</mvc:View>
